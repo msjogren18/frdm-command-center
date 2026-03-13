@@ -1,0 +1,2288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🚀 FRDM Consulting — AI Command Center</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-icon">🚀</div>
+      <div class="brand-text">FRDM Consulting</div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-section">
+        <a href="#" class="nav-item active" onclick="showPage('team', this); return false;">
+          <span class="nav-icon">🤖</span>
+          <span class="nav-label">Agent Team</span>
+        </a>
+        <a href="#" class="nav-item" onclick="showPage('council', this); return false;">
+          <span class="nav-icon">⚡</span>
+          <span class="nav-label">Business Council</span>
+        </a>
+        <a href="#" class="nav-item" onclick="showPage('overview', this); return false;">
+          <span class="nav-icon">📊</span>
+          <span class="nav-label">Overview</span>
+        </a>
+        <a href="#" class="nav-item" onclick="showPage('students', this); return false;">
+          <span class="nav-icon">🎓</span>
+          <span class="nav-label">Clients</span>
+        </a>
+        <a href="#" class="nav-item" onclick="showPage('revenue', this); return false;">
+          <span class="nav-icon">💰</span>
+          <span class="nav-label">Revenue</span>
+        </a>
+        <a href="#" class="nav-item" onclick="showPage('content', this); return false;">
+          <span class="nav-icon">🎙️</span>
+          <span class="nav-label">Content & Podcast</span>
+        </a>
+        <a href="#" class="nav-item" onclick="showPage('pipeline', this); return false;">
+          <span class="nav-icon">🤝</span>
+          <span class="nav-label">Pipeline</span>
+        </a>
+        <a href="#" class="nav-item" onclick="showPage('events', this); return false;">
+          <span class="nav-icon">🏆</span>
+          <span class="nav-label">Events</span>
+        </a>
+      </div>
+
+      <div class="nav-divider"></div>
+
+      <div class="nav-section">
+        <a href="#" class="nav-item" onclick="showPage('data', this); return false;">
+          <span class="nav-icon">🔍</span>
+          <span class="nav-label">Clean Data</span>
+        </a>
+        <a href="#" class="nav-item" onclick="showPage('finance', this); return false;">
+          <span class="nav-icon">💼</span>
+          <span class="nav-label">AI CFO</span>
+        </a>
+        <a href="#" class="nav-item" onclick="showPage('insights', this); return false;">
+          <span class="nav-icon">💡</span>
+          <span class="nav-label">Client Insights</span>
+        </a>
+        <a href="#" class="nav-item" onclick="showPage('engine', this); return false;">
+          <span class="nav-icon">🎬</span>
+          <span class="nav-label">Content Engine</span>
+        </a>
+        <a href="#" class="nav-item" onclick="showPage('promos', this); return false;">
+          <span class="nav-icon">📅</span>
+          <span class="nav-label">Events & Promos</span>
+        </a>
+        <a href="#" class="nav-item" onclick="showPage('sales', this); return false;">
+          <span class="nav-icon">📞</span>
+          <span class="nav-label">Sales</span>
+        </a>
+        <a href="#" class="nav-item" onclick="showPage('guardrails', this); return false;">
+          <span class="nav-icon">🛡️</span>
+          <span class="nav-label">Guardrails</span>
+        </a>
+      </div>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="founder-name">Mike Sjogren</div>
+      <div class="founder-title">Founder & CEO</div>
+      <div class="founder-company">Powered by FRDM Consulting</div>
+    </div>
+  </aside>
+
+  <!-- MOBILE NAV -->
+  <nav class="mobile-nav">
+    <a href="#" onclick="showPage('team', this); return false;" class="mobile-nav-item active">🤖</a>
+    <a href="#" onclick="showPage('council', this); return false;" class="mobile-nav-item">⚡</a>
+    <a href="#" onclick="showPage('overview', this); return false;" class="mobile-nav-item">📊</a>
+    <a href="#" onclick="showPage('students', this); return false;" class="mobile-nav-item">🎓</a>
+    <a href="#" onclick="showPage('revenue', this); return false;" class="mobile-nav-item">💰</a>
+    <a href="#" onclick="showPage('content', this); return false;" class="mobile-nav-item">🎙️</a>
+    <a href="#" onclick="showPage('pipeline', this); return false;" class="mobile-nav-item">🤝</a>
+    <a href="#" onclick="showPage('events', this); return false;" class="mobile-nav-item">🏆</a>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+    <!-- HEADER -->
+    <header class="header">
+      <div class="header-left">
+        <h1>🚀 FRDM Consulting — AI Command Center</h1>
+      </div>
+      <div class="header-right">
+        <button class="theme-toggle" onclick="toggleDark()" title="Toggle dark mode">☀️</button>
+        <span class="clock" id="clock">12:34 PM</span>
+        <span class="live-badge">🔴 LIVE</span>
+        <button class="theme-toggle" onclick="toggleDark()" title="Toggle dark mode">🌙</button>
+      </div>
+    </header>
+
+    <!-- PAGE CONTAINER -->
+    <div class="pages-container">
+
+      <!-- PAGE 1: AGENT TEAM -->
+      <div class="page active" id="page-team">
+        <div class="page-header">
+          <h2>Your AI Agent Team</h2>
+          <p>6 specialized agents running your business 24/7 — from client success to podcast production.</p>
+        </div>
+
+        <div class="agent-grid">
+          <!-- Agent 1: Atlas -->
+          <div class="agent-card">
+            <div class="agent-icon">🎯</div>
+            <h3>Atlas</h3>
+            <p class="agent-role">Chief of Staff</p>
+            <p class="agent-description">Executive operations, daily briefings, strategic coordination across all agents and departments.</p>
+            <div class="agent-tasks">
+              <div class="task-item">
+                <span class="task-dot" style="background: #ef4444;"></span>
+                <span>Preparing daily exec briefing — 3 urgent items flagged</span>
+              </div>
+              <div class="task-item">
+                <span class="task-dot" style="background: #f97316;"></span>
+                <span>Coordinating Q2 mastermind logistics with Concierge</span>
+              </div>
+              <div class="task-item">
+                <span class="task-dot" style="background: #2563eb;"></span>
+                <span>Weekly agent performance digest ready</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Agent 2: Metrics -->
+          <div class="agent-card">
+            <div class="agent-icon">📊</div>
+            <h3>Metrics</h3>
+            <p class="agent-role">Revenue Intelligence</p>
+            <p class="agent-description">Real-time business metrics, churn detection, revenue forecasting, and LTV analysis.</p>
+            <div class="agent-tasks">
+              <div class="task-item">
+                <span class="task-dot" style="background: #ef4444;"></span>
+                <span>Churn risk alert: 14 clients 60+ days inactive</span>
+              </div>
+              <div class="task-item">
+                <span class="task-dot" style="background: #f97316;"></span>
+                <span>March revenue on track: $406K of $423K projected</span>
+              </div>
+              <div class="task-item">
+                <span class="task-dot" style="background: #16a34a;"></span>
+                <span>LTV analysis by enrollment source complete</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Agent 3: Scholar -->
+          <div class="agent-card">
+            <div class="agent-icon">🎓</div>
+            <h3>Scholar</h3>
+            <p class="agent-role">Coaching Operations</p>
+            <p class="agent-description">Client success tracking, curriculum management, coaching call coordination and prep.</p>
+            <div class="agent-tasks">
+              <div class="task-item">
+                <span class="task-dot" style="background: #ef4444;"></span>
+                <span>3 clients haven't submitted deal analysis in 30+ days</span>
+              </div>
+              <div class="task-item">
+                <span class="task-dot" style="background: #f97316;"></span>
+                <span>Tuesday call materials prepped — 47 attendees expected</span>
+              </div>
+              <div class="task-item">
+                <span class="task-dot" style="background: #ea580c;"></span>
+                <span>New coaching curriculum outline ready for review</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Agent 4: Amplify -->
+          <div class="agent-card">
+            <div class="agent-icon">🎙️</div>
+            <h3>Amplify</h3>
+            <p class="agent-role">Content & Podcast</p>
+            <p class="agent-description">Podcast production, social content scheduling, audience analytics and growth.</p>
+            <div class="agent-tasks">
+              <div class="task-item">
+                <span class="task-dot" style="background: #ef4444;"></span>
+                <span>Ep 218 show notes & clips ready — publish tomorrow</span>
+              </div>
+              <div class="task-item">
+                <span class="task-dot" style="background: #f97316;"></span>
+                <span>April content calendar drafted — 22 posts scheduled</span>
+              </div>
+              <div class="task-item">
+                <span class="task-dot" style="background: #7c3aed;"></span>
+                <span>YouTube Ep 215 hit 12K views — top 5% this quarter</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Agent 5: Pipeline -->
+          <div class="agent-card">
+            <div class="agent-icon">🤝</div>
+            <h3>Pipeline</h3>
+            <p class="agent-role">Sales & Enrollment</p>
+            <p class="agent-description">Lead generation, enrollment funnel management, conversion optimization and outreach.</p>
+            <div class="agent-tasks">
+              <div class="task-item">
+                <span class="task-dot" style="background: #ef4444;"></span>
+                <span>18 applications pending coach review (avg 3.2 days old)</span>
+              </div>
+              <div class="task-item">
+                <span class="task-dot" style="background: #f97316;"></span>
+                <span>YouTube → podcast crossover leads converting at 31%</span>
+              </div>
+              <div class="task-item">
+                <span class="task-dot" style="background: #dc2626;"></span>
+                <span>Re-engagement sequence for 67 cold leads launching Wed</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Agent 6: Concierge -->
+          <div class="agent-card">
+            <div class="agent-icon">🏨</div>
+            <h3>Concierge</h3>
+            <p class="agent-role">Community & Events</p>
+            <p class="agent-description">Client community management, event coordination, mastermind operations and engagement.</p>
+            <div class="agent-tasks">
+              <div class="task-item">
+                <span class="task-dot" style="background: #ef4444;"></span>
+                <span>Q2 mastermind: 47/60 seats filled — 2 weeks to close</span>
+              </div>
+              <div class="task-item">
+                <span class="task-dot" style="background: #16a34a;"></span>
+                <span>23 client wins posted in Skool this week</span>
+              </div>
+              <div class="task-item">
+                <span class="task-dot" style="background: #0891b2;"></span>
+                <span>Hotel mastermind June event venue confirmed — Scottsdale</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- AGENT SUGGESTIONS -->
+        <div class="card" style="margin-top: 2rem; border-left: 4px solid #7c3aed;">
+          <h3 style="margin-top: 0;">Agent Suggestions</h3>
+          <div style="display: grid; gap: 1.5rem;">
+            <div class="suggestion-item">
+              <strong>Atlas</strong>
+              <p>You have 18 applications pending coach review (avg 3.2 days old). Recommend: auto-assign to coaches with lightest load.</p>
+              <button class="btn-small">Approve →</button>
+            </div>
+            <div class="suggestion-item">
+              <strong>Metrics</strong>
+              <p>14 clients are 60+ days inactive. Historical data shows 78% churn after 90 days of silence. Recommend: trigger 'We miss you' sequence.</p>
+              <button class="btn-small">Launch Re-engagement →</button>
+            </div>
+            <div class="suggestion-item">
+              <strong>Pipeline</strong>
+              <p>Referral leads are converting at 31% — 3x your paid channels. Only 6% of successful clients have been asked for referrals. Recommend: launch 'Bring a Friend' campaign.</p>
+              <button class="btn-small">Draft Campaign →</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ROI BOX -->
+        <div class="card" style="margin-top: 2rem; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
+          <h3 style="margin-top: 0;">💡 What Your AI Command Center Replaces</h3>
+          <div class="stats-grid" style="grid-template-columns: repeat(3, 1fr); gap: 2rem;">
+            <div style="text-align: center;">
+              <div style="font-size: 2.5rem; font-weight: bold;">40</div>
+              <div>Hours Saved Per Week</div>
+            </div>
+            <div style="text-align: center;">
+              <div style="font-size: 2.5rem; font-weight: bold;">$18K</div>
+              <div>Monthly Staff Cost Equivalent</div>
+            </div>
+            <div style="text-align: center;">
+              <div style="font-size: 2.5rem; font-weight: bold;">3</div>
+              <div>Days Faster Deal Analysis</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PAGE 2: BUSINESS COUNCIL -->
+      <div class="page" id="page-council">
+        <div class="page-header">
+          <h2>⚡ Business Council</h2>
+          <p>Your daily executive briefing from Atlas</p>
+        </div>
+
+        <div class="card" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; margin-bottom: 2rem;">
+          <p style="margin: 0; line-height: 1.6;">
+            Good morning, Mike. Here's your FRDM Consulting briefing for March 12, 2026. Revenue is tracking at $406K against a $423K target — 96% of goal with 19 days remaining. Your coaching pipeline has 18 unreviewed applications averaging 3.2 days old, which is above our 48-hour SLA. I recommend prioritizing application review today. On the content side, Episode 218 is ready for publication and the April content calendar is complete. The Q2 Scottsdale mastermind is at 78% capacity with 2 weeks to the early-bird deadline.
+          </p>
+        </div>
+
+        <h3>Today's Priorities</h3>
+        <div class="priorities-list">
+          <div class="priority-item priority-critical">
+            <span class="priority-dot"></span>
+            <span>Review 18 pending coaching applications (3.2 day avg age)</span>
+          </div>
+          <div class="priority-item priority-critical">
+            <span class="priority-dot"></span>
+            <span>Address 14 at-risk clients (60+ days inactive)</span>
+          </div>
+          <div class="priority-item priority-warning">
+            <span class="priority-dot"></span>
+            <span>Approve Episode 218 for publication</span>
+          </div>
+          <div class="priority-item priority-warning">
+            <span class="priority-dot"></span>
+            <span>Review Q2 mastermind pricing strategy (78% full)</span>
+          </div>
+          <div class="priority-item priority-info">
+            <span class="priority-dot"></span>
+            <span>Review April content calendar draft</span>
+          </div>
+        </div>
+
+        <h3 style="margin-top: 2rem;">One-Click Actions</h3>
+        <div class="stats-grid" style="grid-template-columns: repeat(4, 1fr); gap: 1rem;">
+          <button class="action-card">
+            <div class="action-icon">📋</div>
+            <div class="action-label">Review Applications</div>
+            <div class="action-value">18 pending</div>
+          </button>
+          <button class="action-card">
+            <div class="action-icon">🔄</div>
+            <div class="action-label">Re-engage Clients</div>
+            <div class="action-value">14 at risk</div>
+          </button>
+          <button class="action-card">
+            <div class="action-icon">🎙️</div>
+            <div class="action-label">Publish Ep 218</div>
+            <div class="action-value">Ready to go</div>
+          </button>
+          <button class="action-card">
+            <div class="action-icon">💰</div>
+            <div class="action-label">Mastermind Pricing</div>
+            <div class="action-value">47/60 seats</div>
+          </button>
+        </div>
+      </div>
+
+      <!-- PAGE 3: OVERVIEW -->
+      <div class="page" id="page-overview">
+        <div class="page-header">
+          <h2>Business Overview</h2>
+          <p>March 2026 — FRDM Consulting performance dashboard</p>
+        </div>
+
+        <h3>Key Metrics</h3>
+        <div class="stats-grid" style="grid-template-columns: repeat(4, 1fr); gap: 1rem;">
+          <div class="stat-card">
+            <div class="stat-label">Active Clients</div>
+            <div class="stat-value" data-count-to="847" data-format="comma">0</div>
+            <div class="stat-change positive">▲ 63 this month</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">MRR</div>
+            <div class="stat-value" data-prefix="$" data-count-to="423500" data-format="comma">0</div>
+            <div class="stat-change positive">▲ 8.4% vs Feb</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Success Rate</div>
+            <div class="stat-value">89%</div>
+            <div class="stat-change">First deal within 90 days</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">NPS</div>
+            <div class="stat-value">78</div>
+            <div class="stat-change">Top 5% of programs</div>
+          </div>
+        </div>
+
+        <div class="stats-grid" style="grid-template-columns: repeat(4, 1fr); gap: 1rem;">
+          <div class="stat-card">
+            <div class="stat-label">Total Deals Closed</div>
+            <div class="stat-value" data-count-to="1347" data-format="comma">0</div>
+            <div class="stat-change">2-year cumulative</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Coaching Calls MTM</div>
+            <div class="stat-value" data-count-to="22">0</div>
+            <div class="stat-change">By mastermind students</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Avg Days to First Deal</div>
+            <div class="stat-value">41</div>
+            <div class="stat-change positive">▼ 7 days vs avg</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Podcast Downloads/Mo</div>
+            <div class="stat-value" data-count-to="185000" data-format="comma">0</div>
+            <div class="stat-change positive">▲ 12% MoM</div>
+          </div>
+        </div>
+
+        <h3 style="margin-top: 2rem;">Performance Charts</h3>
+        <div class="chart-grid">
+          <div class="chart-card">
+            <h4>MRR Growth Trend</h4>
+            <canvas id="mrrChart"></canvas>
+          </div>
+          <div class="chart-card">
+            <h4>Revenue Mix</h4>
+            <canvas id="mixChart"></canvas>
+          </div>
+        </div>
+
+        <h3 style="margin-top: 2rem;">Intelligence Briefings</h3>
+        <div style="display: grid; gap: 1rem;">
+          <div class="briefing-item" style="border-left: 4px solid #ef4444;">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <strong>🔴 Urgent - Metrics</strong>
+              <button class="btn-small" onclick="this.parentElement.parentElement.querySelector('.briefing-detail').style.display = this.parentElement.parentElement.querySelector('.briefing-detail').style.display === 'none' ? 'block' : 'none'">Details</button>
+            </div>
+            <p style="margin: 0.5rem 0 0 0;">Churn risk detected: 14 clients inactive 60+ days</p>
+            <div class="briefing-detail" style="display: none; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid #e5e7eb; font-size: 0.9rem;">
+              Historical data shows 78% of clients who go silent for 90+ days end up canceling. We recommend triggering a personalized re-engagement campaign immediately.
+            </div>
+          </div>
+          <div class="briefing-item" style="border-left: 4px solid #f97316;">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <strong>🟠 Suggested - Pipeline</strong>
+              <button class="btn-small" onclick="this.parentElement.parentElement.querySelector('.briefing-detail').style.display = this.parentElement.parentElement.querySelector('.briefing-detail').style.display === 'none' ? 'block' : 'none'">Details</button>
+            </div>
+            <p style="margin: 0.5rem 0 0 0;">Application review backlog growing</p>
+            <div class="briefing-detail" style="display: none; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid #e5e7eb; font-size: 0.9rem;">
+              18 applications pending with average age of 3.2 days. SLA is 48 hours. Recommend delegating to coaches with available capacity.
+            </div>
+          </div>
+          <div class="briefing-item" style="border-left: 4px solid #f97316;">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <strong>🟠 Suggested - Amplify</strong>
+              <button class="btn-small" onclick="this.parentElement.parentElement.querySelector('.briefing-detail').style.display = this.parentElement.parentElement.querySelector('.briefing-detail').style.display === 'none' ? 'block' : 'none'">Details</button>
+            </div>
+            <p style="margin: 0.5rem 0 0 0;">Episode 218 ready for final review</p>
+            <div class="briefing-detail" style="display: none; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid #e5e7eb; font-size: 0.9rem;">
+              Show notes, clips, and social assets are complete. Ready to publish to all channels. Scheduled for tomorrow morning.
+            </div>
+          </div>
+          <div class="briefing-item" style="border-left: 4px solid #2563eb;">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <strong>🔵 FYI - Scholar</strong>
+              <button class="btn-small" onclick="this.parentElement.parentElement.querySelector('.briefing-detail').style.display = this.parentElement.parentElement.querySelector('.briefing-detail').style.display === 'none' ? 'block' : 'none'">Details</button>
+            </div>
+            <p style="margin: 0.5rem 0 0 0;">New coaching curriculum outline available</p>
+            <div class="briefing-detail" style="display: none; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid #e5e7eb; font-size: 0.9rem;">
+              Scholar has drafted an updated Q2 curriculum with enhanced modules on deal analysis and negotiation tactics.
+            </div>
+          </div>
+          <div class="briefing-item" style="border-left: 4px solid #0891b2;">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <strong>🔵 FYI - Concierge</strong>
+              <button class="btn-small" onclick="this.parentElement.parentElement.querySelector('.briefing-detail').style.display = this.parentElement.parentElement.querySelector('.briefing-detail').style.display === 'none' ? 'block' : 'none'">Details</button>
+            </div>
+            <p style="margin: 0.5rem 0 0 0;">Scottsdale venue confirmed for June mastermind</p>
+            <div class="briefing-detail" style="display: none; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid #e5e7eb; font-size: 0.9rem;">
+              The Phoenician resort has confirmed our dates (June 14-16). Catering deposits due by end of April.
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top: 2rem; border-left: 4px solid #7c3aed;">
+          <h3 style="margin-top: 0;">Atlas' Key Recommendations</h3>
+          <ul style="margin: 0; padding-left: 1.5rem;">
+            <li><strong>Revenue Optimization:</strong> Consider premium pricing for Q3 mastermind based on 78% waitlist conversion rate from previous events.</li>
+            <li><strong>Community Expansion:</strong> Referral conversion rate (31%) significantly outperforms paid channels. Recommend increasing affiliate rewards from 10% to 15%.</li>
+            <li><strong>Content Strategy:</strong> YouTube crossover content generating 31% conversion. Recommend dedicating 40% of monthly content to YouTube-first strategy.</li>
+          </ul>
+        </div>
+      </div>
+
+
+      <!-- PAGE 4: CLIENTS -->
+      <div class="page" id="page-students">
+        <div class="page-header">
+          <h2>Client Tracker</h2>
+          <p>Active clients and enrollment metrics</p>
+        </div>
+
+        <div class="stats-grid" style="grid-template-columns: repeat(4, 1fr); gap: 1rem;">
+          <div class="stat-card">
+            <div class="stat-label">Program A Clients</div>
+            <div class="stat-value" data-count-to="412" data-format="comma">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Program B Clients</div>
+            <div class="stat-value" data-count-to="435" data-format="comma">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">At Risk</div>
+            <div class="stat-value" style="color: #ef4444;">14</div>
+            <div class="stat-change">60+ days inactive</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Deals Closed MTD</div>
+            <div class="stat-value" style="color: #16a34a;" data-count-to="89">0</div>
+          </div>
+        </div>
+
+        <h3 style="margin-top: 2rem;">Recent Client Wins</h3>
+        <div class="table-container">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Client Name</th>
+                <th>Program</th>
+                <th>Achievement</th>
+                <th>Properties/Deals</th>
+                <th>Revenue</th>
+                <th>Timeline</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Sarah Mitchell</strong></td>
+                <td><span class="tag">Program A</span></td>
+                <td>First rental property acquisition</td>
+                <td>1 single-family home</td>
+                <td data-prefix="$">4,200/mo</td>
+                <td>62 days</td>
+              </tr>
+              <tr>
+                <td><strong>James Chen</strong></td>
+                <td><span class="tag">Program B</span></td>
+                <td>Multi-unit portfolio built</td>
+                <td>3 duplexes + 1 fourplex</td>
+                <td data-prefix="$">18,500/mo</td>
+                <td>127 days</td>
+              </tr>
+              <tr>
+                <td><strong>Maria Rodriguez</strong></td>
+                <td><span class="tag">Program A</span></td>
+                <td>Wholesaling business launched</td>
+                <td>5 deals closed</td>
+                <td data-prefix="$">28,400</td>
+                <td>91 days</td>
+              </tr>
+              <tr>
+                <td><strong>David Thompson</strong></td>
+                <td><span class="tag">Program B</span></td>
+                <td>House flipping operation</td>
+                <td>2 projects in progress</td>
+                <td data-prefix="$">36,000</td>
+                <td>156 days</td>
+              </tr>
+              <tr>
+                <td><strong>Lisa Park</strong></td>
+                <td><span class="tag">Program A</span></td>
+                <td>Commercial real estate</td>
+                <td>2 commercial properties</td>
+                <td data-prefix="$">52,100/mo</td>
+                <td>201 days</td>
+              </tr>
+              <tr>
+                <td><strong>Robert Williams</strong></td>
+                <td><span class="tag">Program B</span></td>
+                <td>Multi-state portfolio</td>
+                <td>12 rental units</td>
+                <td data-prefix="$">31,200/mo</td>
+                <td>89 days</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 style="margin-top: 2rem;">Cohort Progress</h3>
+        <div class="chart-card">
+          <canvas id="cohortChart"></canvas>
+        </div>
+
+        <div class="card" style="margin-top: 2rem; border-left: 4px solid #ea580c;">
+          <h3 style="margin-top: 0;">Scholar's Client Alerts</h3>
+          <ul style="margin: 0; padding-left: 1.5rem;">
+            <li><strong>Engagement Warning:</strong> 3 clients (Alex Foster, Jennifer Gray, Tom Sullivan) haven't submitted deal analysis in 30+ days</li>
+            <li><strong>Success Milestone:</strong> 12 clients closed their first deal this month — 89% YTD success rate</li>
+            <li><strong>Coaching Optimization:</strong> Tuesday group call at capacity (47 registered). Consider adding Thursday session.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- PAGE 5: REVENUE -->
+      <div class="page" id="page-revenue">
+        <div class="page-header">
+          <h2>Revenue Intelligence</h2>
+          <p>Real-time financial metrics and forecasts</p>
+        </div>
+
+        <div class="stats-grid" style="grid-template-columns: repeat(4, 1fr); gap: 1rem;">
+          <div class="stat-card">
+            <div class="stat-label">MRR</div>
+            <div class="stat-value" data-prefix="$" data-count-to="423500" data-format="comma">0</div>
+            <div class="stat-change positive">▲ 8.4%</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">ARR Run Rate</div>
+            <div class="stat-value" data-prefix="$" data-count-to="5080000" data-format="comma">0</div>
+            <div class="stat-change positive">▲ 12%</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Avg Revenue Per Client</div>
+            <div class="stat-value" data-prefix="$" data-count-to="500">0</div>
+            <div class="stat-change">Monthly</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Churn Rate</div>
+            <div class="stat-value">3.2%</div>
+            <div class="stat-change">Monthly</div>
+          </div>
+        </div>
+
+        <h3 style="margin-top: 2rem;">Revenue Performance</h3>
+        <div class="chart-grid">
+          <div class="chart-card">
+            <h4>Revenue by Stream</h4>
+            <canvas id="streamChart"></canvas>
+          </div>
+          <div class="chart-card">
+            <h4>Churn Rate Trend</h4>
+            <canvas id="churnChart"></canvas>
+          </div>
+        </div>
+
+        <h3 style="margin-top: 2rem;">Revenue Breakdown</h3>
+        <div class="table-container">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Revenue Source</th>
+                <th>MRR</th>
+                <th>% of Total</th>
+                <th>Growth (MoM)</th>
+                <th>LTV</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Coaching Mastermind</strong></td>
+                <td data-prefix="$" data-count-to="185000" data-format="comma">0</td>
+                <td>43.7%</td>
+                <td style="color: #16a34a;">+12.4%</td>
+                <td data-prefix="$" data-count-to="18500">0</td>
+              </tr>
+              <tr>
+                <td><strong>Elite Mastermind</strong></td>
+                <td data-prefix="$" data-count-to="145000" data-format="comma">0</td>
+                <td>34.2%</td>
+                <td style="color: #16a34a;">+8.3%</td>
+                <td data-prefix="$" data-count-to="29000">0</td>
+              </tr>
+              <tr>
+                <td><strong>Live Events</strong></td>
+                <td data-prefix="$" data-count-to="56200" data-format="comma">0</td>
+                <td>13.3%</td>
+                <td style="color: #16a34a;">+18.2%</td>
+                <td data-prefix="$" data-count-to="5620">0</td>
+              </tr>
+              <tr>
+                <td><strong>Co-Host Revenue</strong></td>
+                <td data-prefix="$" data-count-to="23100" data-format="comma">0</td>
+                <td>5.5%</td>
+                <td style="color: #16a34a;">+6.1%</td>
+                <td data-prefix="$" data-count-to="2310">0</td>
+              </tr>
+              <tr>
+                <td><strong>Courses & Digital</strong></td>
+                <td data-prefix="$" data-count-to="14200" data-format="comma">0</td>
+                <td>3.4%</td>
+                <td style="color: #ef4444;">-2.1%</td>
+                <td data-prefix="$" data-count-to="1420">0</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card" style="margin-top: 2rem; border-left: 4px solid #2563eb;">
+          <h3 style="margin-top: 0;">Metrics' Revenue Recommendations</h3>
+          <ul style="margin: 0; padding-left: 1.5rem;">
+            <li><strong>Pricing Optimization:</strong> Elite Mastermind LTV is 67% higher than standard. Consider increasing price cap from $15K to $18K for Q2.</li>
+            <li><strong>Churn Prevention:</strong> 14 clients at risk. Projected impact: -$7,000 MRR if converted to churn. Re-engagement ROI: 400%+ typical.</li>
+            <li><strong>Growth Lever:</strong> Live events growing 18% MoM. Recommend increasing frequency from quarterly to monthly for $150K+ ARR impact.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- PAGE 6: CONTENT & PODCAST -->
+      <div class="page" id="page-content">
+        <div class="page-header">
+          <h2>Content & Podcast</h2>
+          <p>Media production and audience analytics</p>
+        </div>
+
+        <div class="stats-grid" style="grid-template-columns: repeat(4, 1fr); gap: 1rem;">
+          <div class="stat-card">
+            <div class="stat-label">Monthly Downloads</div>
+            <div class="stat-value" data-count-to="185000" data-format="comma">0</div>
+            <div class="stat-change positive">▲ 12%</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">YouTube Subscribers</div>
+            <div class="stat-value" data-count-to="42300" data-format="comma">0</div>
+            <div class="stat-change positive">▲ 2.8%</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Instagram Followers</div>
+            <div class="stat-value" data-count-to="28700" data-format="comma">0</div>
+            <div class="stat-change positive">▲ 1.5%</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Skool Community</div>
+            <div class="stat-value" data-count-to="3847" data-format="comma">0</div>
+            <div class="stat-change positive">▲ 4.2%</div>
+          </div>
+        </div>
+
+        <h3 style="margin-top: 2rem;">Recent Episodes</h3>
+        <div class="table-container">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Episode Title</th>
+                <th>Release Date</th>
+                <th>Duration</th>
+                <th>Downloads</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>218</strong></td>
+                <td>From Zero to First Deal: Sarah's Real Estate Journey</td>
+                <td>Tomorrow (Scheduled)</td>
+                <td>1h 14m</td>
+                <td>Pending</td>
+              </tr>
+              <tr>
+                <td><strong>217</strong></td>
+                <td>Raising Capital Without a Track Record</td>
+                <td>Mar 5, 2026</td>
+                <td>1h 8m</td>
+                <td data-count-to="9200" data-format="comma">0</td>
+              </tr>
+              <tr>
+                <td><strong>216</strong></td>
+                <td>The Business Plan Blueprint</td>
+                <td>Feb 26, 2026</td>
+                <td>1h 22m</td>
+                <td data-count-to="11400" data-format="comma">0</td>
+              </tr>
+              <tr>
+                <td><strong>215</strong></td>
+                <td>10 Deals in 365 Days: Scale Strategy</td>
+                <td>Feb 19, 2026</td>
+                <td>1h 5m</td>
+                <td data-count-to="12100" data-format="comma">0</td>
+              </tr>
+              <tr>
+                <td><strong>214</strong></td>
+                <td>Negotiation Tactics That Win Deals</td>
+                <td>Feb 12, 2026</td>
+                <td>1h 11m</td>
+                <td data-count-to="8900" data-format="comma">0</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 style="margin-top: 2rem;">Content Calendar</h3>
+        <div class="table-container">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Platform</th>
+                <th>Type</th>
+                <th>Topic</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Mar 14</strong></td>
+                <td>YouTube</td>
+                <td><span class="tag">Long-form</span></td>
+                <td>Ep 218 Full Interview</td>
+                <td><span class="tag" style="background: #16a34a; color: white;">Ready</span></td>
+              </tr>
+              <tr>
+                <td><strong>Mar 15</strong></td>
+                <td>Instagram</td>
+                <td><span class="tag">Reel</span></td>
+                <td>Top 5 Deal Killers</td>
+                <td><span class="tag" style="background: #16a34a; color: white;">Ready</span></td>
+              </tr>
+              <tr>
+                <td><strong>Mar 17</strong></td>
+                <td>Podcast</td>
+                <td><span class="tag">Audio</span></td>
+                <td>Ep 219 - Guest Interview</td>
+                <td><span class="tag" style="background: #f97316; color: white;">In Progress</span></td>
+              </tr>
+              <tr>
+                <td><strong>Mar 20</strong></td>
+                <td>YouTube</td>
+                <td><span class="tag">Short</span></td>
+                <td>Closing Techniques Shorts</td>
+                <td><span class="tag" style="background: #f97316; color: white;">In Progress</span></td>
+              </tr>
+              <tr>
+                <td><strong>Mar 22</strong></td>
+                <td>Skool</td>
+                <td><span class="tag">Post</span></td>
+                <td>Weekly Win Celebration</td>
+                <td><span class="tag" style="background: #2563eb; color: white;">Planned</span></td>
+              </tr>
+              <tr>
+                <td><strong>Mar 24</strong></td>
+                <td>Email</td>
+                <td><span class="tag">Newsletter</span></td>
+                <td>March Roundup & Insights</td>
+                <td><span class="tag" style="background: #2563eb; color: white;">Planned</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card" style="margin-top: 2rem; border-left: 4px solid #7c3aed;">
+          <h3 style="margin-top: 0;">Amplify's Content Recommendations</h3>
+          <ul style="margin: 0; padding-left: 1.5rem;">
+            <li><strong>YouTube Strategy:</strong> Ep 215 hit 12K views (top 5% this quarter). Topic: Scale Strategy. Recommend 3-4 follow-ups on this series.</li>
+            <li><strong>Format Performance:</strong> Long-form content (60+ min) generates 2.3x downloads vs short-form. Increase from 40% to 60% of monthly content.</li>
+            <li><strong>Audience Growth:</strong> YouTube subscribers growing 2.8% MoM. Consider ads for top-performing episodes to reach 50K by Q3.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- PAGE 7: PIPELINE -->
+      <div class="page" id="page-pipeline">
+        <div class="page-header">
+          <h2>Enrollment Pipeline</h2>
+          <p>Lead generation and conversion funnel</p>
+        </div>
+
+        <div class="stats-grid" style="grid-template-columns: repeat(4, 1fr); gap: 1rem;">
+          <div class="stat-card">
+            <div class="stat-label">New Leads MTD</div>
+            <div class="stat-value" data-count-to="342" data-format="comma">0</div>
+            <div class="stat-change">This month</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Applications</div>
+            <div class="stat-value" data-count-to="89" data-format="comma">0</div>
+            <div class="stat-change">26% conversion</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Strategy Calls</div>
+            <div class="stat-value" data-count-to="47" data-format="comma">0</div>
+            <div class="stat-change">53% booking rate</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Enrolled</div>
+            <div class="stat-value" data-count-to="23" data-format="comma">0</div>
+            <div class="stat-change">49% close rate</div>
+          </div>
+        </div>
+
+        <h3 style="margin-top: 2rem;">Enrollment Funnel</h3>
+        <div style="margin: 2rem 0;">
+          <div style="margin-bottom: 1.5rem;">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+              <strong>Leads (All Sources)</strong>
+              <span>342</span>
+            </div>
+            <div style="height: 24px; background: linear-gradient(90deg, #667eea 0%, #764ba2 100%); border-radius: 8px; width: 100%;"></div>
+          </div>
+          <div style="margin-bottom: 1.5rem;">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+              <strong>Applications Submitted</strong>
+              <span>89 (26%)</span>
+            </div>
+            <div style="height: 24px; background: linear-gradient(90deg, #667eea 0%, #764ba2 100%); border-radius: 8px; width: 26%;"></div>
+          </div>
+          <div style="margin-bottom: 1.5rem;">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+              <strong>Strategy Calls Booked</strong>
+              <span>47 (14%)</span>
+            </div>
+            <div style="height: 24px; background: linear-gradient(90deg, #667eea 0%, #764ba2 100%); border-radius: 8px; width: 14%;"></div>
+          </div>
+          <div style="margin-bottom: 1.5rem;">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+              <strong>Enrolled</strong>
+              <span>23 (7%)</span>
+            </div>
+            <div style="height: 24px; background: linear-gradient(90deg, #16a34a 0%, #059669 100%); border-radius: 8px; width: 7%;"></div>
+          </div>
+        </div>
+
+        <h3 style="margin-top: 2rem;">Lead Sources & Performance</h3>
+        <div class="table-container">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Source</th>
+                <th>Leads</th>
+                <th>Conversion %</th>
+                <th>Cost Per Lead</th>
+                <th>Revenue</th>
+                <th>ROI</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>YouTube Organic</strong></td>
+                <td data-count-to="142">0</td>
+                <td>31%</td>
+                <td data-prefix="$">8.20</td>
+                <td data-prefix="$" data-count-to="148000" data-format="comma">0</td>
+                <td style="color: #16a34a;">1247%</td>
+              </tr>
+              <tr>
+                <td><strong>Podcast Referral</strong></td>
+                <td data-count-to="87">0</td>
+                <td>28%</td>
+                <td data-prefix="$">12.50</td>
+                <td data-prefix="$" data-count-to="96400" data-format="comma">0</td>
+                <td style="color: #16a34a;">842%</td>
+              </tr>
+              <tr>
+                <td><strong>Email List</strong></td>
+                <td data-count-to="56">0</td>
+                <td>25%</td>
+                <td data-prefix="$">3.80</td>
+                <td data-prefix="$" data-count-to="87600" data-format="comma">0</td>
+                <td style="color: #16a34a;">2289%</td>
+              </tr>
+              <tr>
+                <td><strong>Paid Ads (Google/Meta)</strong></td>
+                <td data-count-to="38">0</td>
+                <td>12%</td>
+                <td data-prefix="$">45.00</td>
+                <td data-prefix="$" data-count-to="26800" data-format="comma">0</td>
+                <td style="color: #ef4444;">58%</td>
+              </tr>
+              <tr>
+                <td><strong>Referrals & Direct</strong></td>
+                <td data-count-to="19">0</td>
+                <td>42%</td>
+                <td data-prefix="$">0</td>
+                <td data-prefix="$" data-count-to="42200" data-format="comma">0</td>
+                <td style="color: #16a34a;">Infinite</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card" style="margin-top: 2rem; border-left: 4px solid #dc2626;">
+          <h3 style="margin-top: 0;">Pipeline's Sales Intelligence</h3>
+          <ul style="margin: 0; padding-left: 1.5rem;">
+            <li><strong>Top Performer:</strong> YouTube organic leads converting at 31% — 3x paid channel performance. Recommend reallocating ad budget from paid to organic content amplification.</li>
+            <li><strong>Application Backlog:</strong> 18 pending applications averaging 3.2 days old. SLA: 48 hours. Recommend auto-assignment to coaches with lightest load.</li>
+            <li><strong>Referral Opportunity:</strong> Referral conversion at 42%, but only 6% of successful clients asked for referrals. 'Bring a Friend' campaign could add $58K/month revenue.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- PAGE 8: EVENTS -->
+      <div class="page" id="page-events">
+        <div class="page-header">
+          <h2>Events & Mastermind</h2>
+          <p>Live events and community engagement</p>
+        </div>
+
+        <div class="stats-grid" style="grid-template-columns: repeat(4, 1fr); gap: 1rem;">
+          <div class="stat-card">
+            <div class="stat-label">Events This Year</div>
+            <div class="stat-value" data-count-to="8">0</div>
+            <div class="stat-change">Completed + Planned</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Q2 Mastermind</div>
+            <div class="stat-value">47/60</div>
+            <div class="stat-change">78% capacity</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Deals at Events</div>
+            <div class="stat-value" data-count-to="234" data-format="comma">0</div>
+            <div class="stat-change">2-year total</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Avg Attendee ROI</div>
+            <div class="stat-value">312%</div>
+            <div class="stat-change">Year 1</div>
+          </div>
+        </div>
+
+        <h3 style="margin-top: 2rem;">Upcoming Events</h3>
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;">
+          <div class="event-card">
+            <div class="event-date">Mar 25</div>
+            <h4>Q1 Networking Call</h4>
+            <p>Virtual group coaching session. Live market updates and Q1 performance review.</p>
+            <p style="font-size: 0.9rem; color: #666;">
+              <strong>Registered:</strong> 47 / Capacity: 100
+            </p>
+            <button class="btn-small">View Details</button>
+          </div>
+          <div class="event-card">
+            <div class="event-date">Apr 18-20</div>
+            <h4>Spring Mastermind</h4>
+            <p>3-day intensive workshop in Austin, TX. Networking, deal analysis workshop, investor panel.</p>
+            <p style="font-size: 0.9rem; color: #666;">
+              <strong>Registered:</strong> 47 / Capacity: 60
+            </p>
+            <button class="btn-small">View Details</button>
+          </div>
+          <div class="event-card">
+            <div class="event-date">Jun 14-16</div>
+            <h4>Summer Mastermind</h4>
+            <p>Luxury resort experience in Scottsdale, AZ. The Phoenician. Premium network event.</p>
+            <p style="font-size: 0.9rem; color: #666;">
+              <strong>Early-bird:</strong> $12,000 | Regular: $15,000
+            </p>
+            <button class="btn-small">View Details</button>
+          </div>
+        </div>
+
+        <h3 style="margin-top: 2rem;">Coaching Call Schedule</h3>
+        <div class="table-container">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Day</th>
+                <th>Call</th>
+                <th>Coach</th>
+                <th>Registered</th>
+                <th>Type</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Tuesday</strong></td>
+                <td>9:00 AM PT - Group Coaching</td>
+                <td>Mike Sjogren</td>
+                <td data-count-to="47">0</td>
+                <td><span class="tag">Live</span></td>
+              </tr>
+              <tr>
+                <td><strong>Wednesday</strong></td>
+                <td>2:00 PM PT - Deal Workshop</td>
+                <td>Sarah Chen</td>
+                <td data-count-to="32">0</td>
+                <td><span class="tag">Live</span></td>
+              </tr>
+              <tr>
+                <td><strong>Thursday</strong></td>
+                <td>4:00 PM PT - Q&A Session</td>
+                <td>James Rodriguez</td>
+                <td data-count-to="28">0</td>
+                <td><span class="tag">Live</span></td>
+              </tr>
+              <tr>
+                <td><strong>Friday</strong></td>
+                <td>10:00 AM PT - 1:1 Consultations</td>
+                <td>Team</td>
+                <td data-count-to="18">0</td>
+                <td><span class="tag">By Appt</span></td>
+              </tr>
+              <tr>
+                <td><strong>Saturday</strong></td>
+                <td>8:00 AM PT - Advanced Strategy</td>
+                <td>Alex Thompson</td>
+                <td data-count-to="22">0</td>
+                <td><span class="tag">Premium</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card" style="margin-top: 2rem; border-left: 4px solid #0891b2;">
+          <h3 style="margin-top: 0;">Concierge's Event Intelligence</h3>
+          <ul style="margin: 0; padding-left: 1.5rem;">
+            <li><strong>Capacity Alert:</strong> Q2 Spring Mastermind at 78% (47/60). Early-bird pricing closes in 2 weeks. Recommend limited-time $500 discount.</li>
+            <li><strong>Performance Data:</strong> Summer Scottsdale event (June) showing 312% avg attendee ROI based on historical data. Consider increasing capacity or launching premium tier.</li>
+            <li><strong>Engagement Trend:</strong> Tuesday group calls at max capacity (47 registered). Consider adding Thursday advanced session to capture overflow demand.</li>
+          </ul>
+        </div>
+      </div>
+
+
+      <!-- PAGE 9: CLEAN DATA -->
+      <div class="page" id="page-data">
+        <div class="page-header">
+          <h2>🔍 Clean Data Command Center</h2>
+          <p>System health, data integrity, and reconciliation</p>
+        </div>
+
+        <h3>System Health</h3>
+        <div class="stats-grid" style="grid-template-columns: repeat(4, 1fr); gap: 1rem;">
+          <div class="stat-card" style="background: linear-gradient(135deg, #16a34a 0%, #059669 100%); color: white;">
+            <div class="stat-label">HighLevel</div>
+            <div class="stat-value">✓ Online</div>
+            <div class="stat-change">Last sync: 2m ago</div>
+          </div>
+          <div class="stat-card" style="background: linear-gradient(135deg, #16a34a 0%, #059669 100%); color: white;">
+            <div class="stat-label">QuickBooks</div>
+            <div class="stat-value">✓ Online</div>
+            <div class="stat-change">Last sync: 15m ago</div>
+          </div>
+          <div class="stat-card" style="background: linear-gradient(135deg, #16a34a 0%, #059669 100%); color: white;">
+            <div class="stat-label">Stripe</div>
+            <div class="stat-value">✓ Online</div>
+            <div class="stat-change">Last sync: 8m ago</div>
+          </div>
+          <div class="stat-card" style="background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); color: white;">
+            <div class="stat-label">Monday.com</div>
+            <div class="stat-value">⚠ Delayed</div>
+            <div class="stat-change">Sync delayed 2hrs</div>
+          </div>
+        </div>
+
+        <h3 style="margin-top: 2rem;">Mismatch Detector</h3>
+        <div class="table-container">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Data Check</th>
+                <th>HighLevel</th>
+                <th>QuickBooks</th>
+                <th>Delta</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>MRR</strong></td>
+                <td data-prefix="$" data-count-to="423500" data-format="comma">0</td>
+                <td data-prefix="$" data-count-to="423500" data-format="comma">0</td>
+                <td style="color: #16a34a;">$0</td>
+                <td><span class="tag" style="background: #16a34a; color: white;">✓ Match</span></td>
+              </tr>
+              <tr>
+                <td><strong>New Customers</strong></td>
+                <td data-count-to="23">0</td>
+                <td data-count-to="23">0</td>
+                <td style="color: #16a34a;">0</td>
+                <td><span class="tag" style="background: #16a34a; color: white;">✓ Match</span></td>
+              </tr>
+              <tr>
+                <td><strong>Refunds</strong></td>
+                <td data-count-to="2">0</td>
+                <td data-count-to="3">0</td>
+                <td style="color: #ef4444;">-$4,200</td>
+                <td><span class="tag" style="background: #ef4444; color: white;">⚠ Mismatch</span></td>
+              </tr>
+              <tr>
+                <td><strong>Chargebacks</strong></td>
+                <td data-count-to="0">0</td>
+                <td data-count-to="1">0</td>
+                <td style="color: #ef4444;">-$650</td>
+                <td><span class="tag" style="background: #ef4444; color: white;">⚠ Mismatch</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 style="margin-top: 2rem;">Trusted KPIs</h3>
+        <div class="stats-grid" style="grid-template-columns: repeat(4, 1fr); gap: 1rem;">
+          <div class="stat-card">
+            <div class="stat-label">✓ Active Clients</div>
+            <div class="stat-value" data-count-to="847" data-format="comma">0</div>
+            <div class="stat-change">Verified daily</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">✓ MRR</div>
+            <div class="stat-value" data-prefix="$" data-count-to="423500" data-format="comma">0</div>
+            <div class="stat-change">Verified daily</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">✓ Customer LTV</div>
+            <div class="stat-value" data-prefix="$" data-count-to="18500">0</div>
+            <div class="stat-change">Based on cohorts</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">✓ Churn Rate</div>
+            <div class="stat-value">3.2%</div>
+            <div class="stat-change">Monthly</div>
+          </div>
+        </div>
+
+        <div class="stats-grid" style="grid-template-columns: repeat(4, 1fr); gap: 1rem;">
+          <div class="stat-card">
+            <div class="stat-label">✓ Revenue Mix</div>
+            <div class="stat-value">5 streams</div>
+            <div class="stat-change">All reconciled</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">✓ Podcast Data</div>
+            <div class="stat-value" data-count-to="185000" data-format="comma">0</div>
+            <div class="stat-change">Downloads/month</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">⚠ Refunds</div>
+            <div class="stat-value">2</div>
+            <div class="stat-change">1 pending match</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">⚠ Chargebacks</div>
+            <div class="stat-value">1</div>
+            <div class="stat-change">Investigating</div>
+          </div>
+        </div>
+
+        <h3 style="margin-top: 2rem;">Reconcile & Fix</h3>
+        <div class="table-container">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Action Required</th>
+                <th>Owner</th>
+                <th>Due</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1</td>
+                <td>Match refund discrepancy (Jennifer Park - $2,100)</td>
+                <td>Metrics Agent</td>
+                <td>Mar 13</td>
+                <td><span class="tag" style="background: #ef4444; color: white;">Critical</span></td>
+              </tr>
+              <tr>
+                <td>2</td>
+                <td>Investigate chargeback (Transaction #8472)</td>
+                <td>Finance Team</td>
+                <td>Mar 15</td>
+                <td><span class="tag" style="background: #f97316; color: white;">Urgent</span></td>
+              </tr>
+              <tr>
+                <td>3</td>
+                <td>Sync Monday.com with CRM</td>
+                <td>Atlas Agent</td>
+                <td>Mar 14</td>
+                <td><span class="tag" style="background: #f97316; color: white;">In Progress</span></td>
+              </tr>
+              <tr>
+                <td>4</td>
+                <td>Verify all Q1 customer additions</td>
+                <td>Scholar Agent</td>
+                <td>Mar 20</td>
+                <td><span class="tag" style="background: #2563eb; color: white;">Scheduled</span></td>
+              </tr>
+              <tr>
+                <td>5</td>
+                <td>Monthly data validation audit</td>
+                <td>Metrics Agent</td>
+                <td>Mar 31</td>
+                <td><span class="tag" style="background: #2563eb; color: white;">Scheduled</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card" style="margin-top: 2rem; border-left: 4px solid #2563eb;">
+          <h3 style="margin-top: 0;">Atlas Data Recommendations</h3>
+          <ul style="margin: 0; padding-left: 1.5rem;">
+            <li><strong>Data Integrity:</strong> 2 mismatches detected (refunds & chargebacks). Recommend investigation within 24 hours to maintain data trust.</li>
+            <li><strong>System Reliability:</strong> Monday.com showing 2-hour sync delay. Consider scheduled sync or webhook integration for real-time updates.</li>
+            <li><strong>Weekly Audits:</strong> Implement automated daily reconciliation checks at 6 AM PT to catch issues before morning briefing.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- PAGE 10: AI CFO -->
+      <div class="page" id="page-finance">
+        <div class="page-header">
+          <h2>💼 AI CFO</h2>
+          <p>Financial forecasting and budget scenarios</p>
+        </div>
+
+        <div style="display: flex; gap: 1rem; margin-bottom: 2rem; flex-wrap: wrap;">
+          <button class="scenario-btn active" onclick="showScenario('base')">🔵 Base Case</button>
+          <button class="scenario-btn" onclick="showScenario('lean')">🟢 Lean</button>
+          <button class="scenario-btn" onclick="showScenario('aggressive')">🟣 Aggressive</button>
+          <button class="scenario-btn" onclick="showScenario('custom')">⚙️ Custom</button>
+          <button class="scenario-btn" onclick="showScenario('compare')">📊 Compare All</button>
+        </div>
+
+        <!-- BASE SCENARIO (Default) -->
+        <div class="scenario" id="scenario-base" style="display: block;">
+          <h3>Base Case Forecast (Most Likely)</h3>
+          <div class="stats-grid" style="grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: 2rem;">
+            <div class="stat-card">
+              <div class="stat-label">Projected Revenue</div>
+              <div class="stat-value" data-prefix="$" data-count-to="5080000" data-format="comma">0</div>
+              <div class="stat-change">Annual run rate</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Projected Profit</div>
+              <div class="stat-value" data-prefix="$" data-count-to="2028000" data-format="comma">0</div>
+              <div class="stat-change">40% margin</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Cash Position</div>
+              <div class="stat-value" data-prefix="$" data-count-to="487200" data-format="comma">0</div>
+              <div class="stat-change">6-month reserve</div>
+            </div>
+          </div>
+
+          <h4 style="margin: 1.5rem 0 1rem 0;">6-Month Forecast</h4>
+          <div style="display: grid; grid-template-columns: repeat(6, 1fr); gap: 1rem; margin-bottom: 2rem;">
+            <div style="text-align: center;">
+              <div style="height: 120px; background: linear-gradient(180deg, #667eea 0%, #764ba2 100%); border-radius: 8px; margin-bottom: 0.5rem;"></div>
+              <div style="font-size: 0.9rem;"><strong>Mar</strong></div>
+              <div style="font-size: 0.85rem; color: #666;">$423.5K</div>
+            </div>
+            <div style="text-align: center;">
+              <div style="height: 135px; background: linear-gradient(180deg, #667eea 0%, #764ba2 100%); border-radius: 8px; margin-bottom: 0.5rem;"></div>
+              <div style="font-size: 0.9rem;"><strong>Apr</strong></div>
+              <div style="font-size: 0.85rem; color: #666;">$445.2K</div>
+            </div>
+            <div style="text-align: center;">
+              <div style="height: 150px; background: linear-gradient(180deg, #667eea 0%, #764ba2 100%); border-radius: 8px; margin-bottom: 0.5rem;"></div>
+              <div style="font-size: 0.9rem;"><strong>May</strong></div>
+              <div style="font-size: 0.85rem; color: #666;">$468.3K</div>
+            </div>
+            <div style="text-align: center;">
+              <div style="height: 165px; background: linear-gradient(180deg, #667eea 0%, #764ba2 100%); border-radius: 8px; margin-bottom: 0.5rem;"></div>
+              <div style="font-size: 0.9rem;"><strong>Jun</strong></div>
+              <div style="font-size: 0.85rem; color: #666;">$489.7K</div>
+            </div>
+            <div style="text-align: center;">
+              <div style="height: 155px; background: linear-gradient(180deg, #667eea 0%, #764ba2 100%); border-radius: 8px; margin-bottom: 0.5rem;"></div>
+              <div style="font-size: 0.9rem;"><strong>Jul</strong></div>
+              <div style="font-size: 0.85rem; color: #666;">$472.1K</div>
+            </div>
+            <div style="text-align: center;">
+              <div style="height: 180px; background: linear-gradient(180deg, #667eea 0%, #764ba2 100%); border-radius: 8px; margin-bottom: 0.5rem;"></div>
+              <div style="font-size: 0.9rem;"><strong>Aug</strong></div>
+              <div style="font-size: 0.85rem; color: #666;">$512.3K</div>
+            </div>
+          </div>
+
+          <h4 style="margin: 2rem 0 1rem 0;">Profit Margin Forecast</h4>
+          <div style="display: grid; grid-template-columns: repeat(6, 1fr); gap: 1rem; margin-bottom: 2rem;">
+            <div style="text-align: center;">
+              <div style="font-size: 1.2rem; color: #16a34a; font-weight: bold;">40%</div>
+              <div style="font-size: 0.85rem; color: #666;">Mar Margin</div>
+            </div>
+            <div style="text-align: center;">
+              <div style="font-size: 1.2rem; color: #16a34a; font-weight: bold;">41%</div>
+              <div style="font-size: 0.85rem; color: #666;">Apr Margin</div>
+            </div>
+            <div style="text-align: center;">
+              <div style="font-size: 1.2rem; color: #16a34a; font-weight: bold;">42%</div>
+              <div style="font-size: 0.85rem; color: #666;">May Margin</div>
+            </div>
+            <div style="text-align: center;">
+              <div style="font-size: 1.2rem; color: #16a34a; font-weight: bold;">42%</div>
+              <div style="font-size: 0.85rem; color: #666;">Jun Margin</div>
+            </div>
+            <div style="text-align: center;">
+              <div style="font-size: 1.2rem; color: #16a34a; font-weight: bold;">41%</div>
+              <div style="font-size: 0.85rem; color: #666;">Jul Margin</div>
+            </div>
+            <div style="text-align: center;">
+              <div style="font-size: 1.2rem; color: #16a34a; font-weight: bold;">43%</div>
+              <div style="font-size: 0.85rem; color: #666;">Aug Margin</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- LEAN SCENARIO -->
+        <div class="scenario" id="scenario-lean" style="display: none;">
+          <h3>Lean Case (Conservative)</h3>
+          <div class="stats-grid" style="grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: 2rem;">
+            <div class="stat-card">
+              <div class="stat-label">Projected Revenue</div>
+              <div class="stat-value" data-prefix="$" data-count-to="4270000" data-format="comma">0</div>
+              <div class="stat-change">-16% vs Base</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Projected Profit</div>
+              <div class="stat-value" data-prefix="$" data-count-to="1282000" data-format="comma">0</div>
+              <div class="stat-change">30% margin</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Cash Position</div>
+              <div class="stat-value" data-prefix="$" data-count-to="321800" data-format="comma">0</div>
+              <div class="stat-change">Tighter</div>
+            </div>
+          </div>
+          <p>Conservative scenario assumes 8% churn, slower growth, and reduced event revenue.</p>
+        </div>
+
+        <!-- AGGRESSIVE SCENARIO -->
+        <div class="scenario" id="scenario-aggressive" style="display: none;">
+          <h3>Aggressive Case (Optimistic)</h3>
+          <div class="stats-grid" style="grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: 2rem;">
+            <div class="stat-card">
+              <div class="stat-label">Projected Revenue</div>
+              <div class="stat-value" data-prefix="$" data-count-to="6891000" data-format="comma">0</div>
+              <div class="stat-change">+36% vs Base</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Projected Profit</div>
+              <div class="stat-value" data-prefix="$" data-count-to="2889000" data-format="comma">0</div>
+              <div class="stat-change">42% margin</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Cash Position</div>
+              <div class="stat-value" data-prefix="$" data-count-to="718900" data-format="comma">0</div>
+              <div class="stat-change">Growth funded</div>
+            </div>
+          </div>
+          <p>Optimistic scenario assumes referral campaign success, 2% churn, and premium event pricing.</p>
+        </div>
+
+        <!-- CUSTOM SCENARIO -->
+        <div class="scenario" id="scenario-custom" style="display: none;">
+          <h3>Custom Budget</h3>
+          <div class="stats-grid" style="grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: 2rem;">
+            <div>
+              <label style="display: block; margin-bottom: 0.5rem;">MRR Target</label>
+              <input type="number" value="423500" style="width: 100%; padding: 0.75rem; border: 1px solid #ddd; border-radius: 8px;">
+            </div>
+            <div>
+              <label style="display: block; margin-bottom: 0.5rem;">Growth Rate %</label>
+              <input type="number" value="5" style="width: 100%; padding: 0.75rem; border: 1px solid #ddd; border-radius: 8px;">
+            </div>
+            <div>
+              <label style="display: block; margin-bottom: 0.5rem;">Target Margin %</label>
+              <input type="number" value="40" style="width: 100%; padding: 0.75rem; border: 1px solid #ddd; border-radius: 8px;">
+            </div>
+          </div>
+          <button class="btn-small">Calculate Custom Forecast</button>
+        </div>
+
+        <!-- COMPARE ALL -->
+        <div class="scenario" id="scenario-compare" style="display: none;">
+          <h3>Scenario Comparison</h3>
+          <div class="table-container">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Metric</th>
+                  <th>Lean</th>
+                  <th>Base</th>
+                  <th>Aggressive</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Annual Revenue</strong></td>
+                  <td data-prefix="$" data-count-to="4270000" data-format="comma">0</td>
+                  <td data-prefix="$" data-count-to="5080000" data-format="comma">0</td>
+                  <td data-prefix="$" data-count-to="6891000" data-format="comma">0</td>
+                </tr>
+                <tr>
+                  <td><strong>Annual Profit</strong></td>
+                  <td data-prefix="$" data-count-to="1282000" data-format="comma">0</td>
+                  <td data-prefix="$" data-count-to="2028000" data-format="comma">0</td>
+                  <td data-prefix="$" data-count-to="2889000" data-format="comma">0</td>
+                </tr>
+                <tr>
+                  <td><strong>Profit Margin</strong></td>
+                  <td>30%</td>
+                  <td>40%</td>
+                  <td>42%</td>
+                </tr>
+                <tr>
+                  <td><strong>Churn Assumption</strong></td>
+                  <td>8%</td>
+                  <td>3.2%</td>
+                  <td>2%</td>
+                </tr>
+                <tr>
+                  <td><strong>Growth Rate</strong></td>
+                  <td>2%</td>
+                  <td>5%</td>
+                  <td>8%</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <h3 style="margin-top: 2rem;">Top 10 Vendors</h3>
+        <div class="table-container">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Vendor</th>
+                <th>This Month</th>
+                <th>Last Month</th>
+                <th>Change %</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Stripe Processing</strong></td>
+                <td data-prefix="$" data-count-to="4235">0</td>
+                <td data-prefix="$" data-count-to="3890">0</td>
+                <td style="color: #16a34a;">+8.9%</td>
+              </tr>
+              <tr>
+                <td><strong>AWS Hosting</strong></td>
+                <td data-prefix="$" data-count-to="2800">0</td>
+                <td data-prefix="$" data-count-to="2800">0</td>
+                <td style="color: #666;">—</td>
+              </tr>
+              <tr>
+                <td><strong>Zapier Automation</strong></td>
+                <td data-prefix="$" data-count-to="1900">0</td>
+                <td data-prefix="$" data-count-to="1900">0</td>
+                <td style="color: #666;">—</td>
+              </tr>
+              <tr>
+                <td><strong>Zoom Pro (Team)</strong></td>
+                <td data-prefix="$" data-count-to="1400">0</td>
+                <td data-prefix="$" data-count-to="1400">0</td>
+                <td style="color: #666;">—</td>
+              </tr>
+              <tr>
+                <td><strong>Google Workspace</strong></td>
+                <td data-prefix="$" data-count-to="980">0</td>
+                <td data-prefix="$" data-count-to="980">0</td>
+                <td style="color: #666;">—</td>
+              </tr>
+              <tr>
+                <td><strong>Slack Pro</strong></td>
+                <td data-prefix="$" data-count-to="1230">0</td>
+                <td data-prefix="$" data-count-to="1230">0</td>
+                <td style="color: #666;">—</td>
+              </tr>
+              <tr>
+                <td><strong>Airtable Plus</strong></td>
+                <td data-prefix="$" data-count-to="840">0</td>
+                <td data-prefix="$" data-count-to="840">0</td>
+                <td style="color: #666;">—</td>
+              </tr>
+              <tr>
+                <td><strong>QuickBooks Online</strong></td>
+                <td data-prefix="$" data-count-to="445">0</td>
+                <td data-prefix="$" data-count-to="445">0</td>
+                <td style="color: #666;">—</td>
+              </tr>
+              <tr>
+                <td><strong>Calendly Pro</strong></td>
+                <td data-prefix="$" data-count-to="156">0</td>
+                <td data-prefix="$" data-count-to="156">0</td>
+                <td style="color: #666;">—</td>
+              </tr>
+              <tr>
+                <td><strong>Skool Community</strong></td>
+                <td data-prefix="$" data-count-to="497">0</td>
+                <td data-prefix="$" data-count-to="497">0</td>
+                <td style="color: #666;">—</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- PAGE 11: CLIENT INSIGHTS -->
+      <div class="page" id="page-insights">
+        <div class="page-header">
+          <h2>💡 Client Insights</h2>
+          <p>Segmentation, engagement scores, and retention data</p>
+        </div>
+
+        <h3>Client Segmentation</h3>
+        <div class="stats-grid" style="grid-template-columns: repeat(4, 1fr); gap: 1rem;">
+          <div class="stat-card">
+            <div class="stat-label">High Engagement</div>
+            <div class="stat-value" data-count-to="234">0</div>
+            <div class="stat-change">27.6% of base</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Active</div>
+            <div class="stat-value" data-count-to="487">0</div>
+            <div class="stat-change">57.5% of base</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">At Risk</div>
+            <div class="stat-value" data-count-to="14">0</div>
+            <div class="stat-change">1.7% of base</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Dormant</div>
+            <div class="stat-value" data-count-to="112">0</div>
+            <div class="stat-change">13.2% of base</div>
+          </div>
+        </div>
+
+        <h3 style="margin-top: 2rem;">Engagement Scores</h3>
+        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; margin: 2rem 0;">
+          <div class="card">
+            <h4>Engagement Distribution</h4>
+            <div style="display: grid; gap: 1rem;">
+              <div>
+                <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                  <span>⭐⭐⭐⭐⭐ (90-100)</span>
+                  <span>156 clients</span>
+                </div>
+                <div style="height: 12px; background: #e5e7eb; border-radius: 4px; overflow: hidden;">
+                  <div style="height: 100%; width: 18%; background: #16a34a;"></div>
+                </div>
+              </div>
+              <div>
+                <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                  <span>⭐⭐⭐⭐ (75-89)</span>
+                  <span>234 clients</span>
+                </div>
+                <div style="height: 12px; background: #e5e7eb; border-radius: 4px; overflow: hidden;">
+                  <div style="height: 100%; width: 27%; background: #10b981;"></div>
+                </div>
+              </div>
+              <div>
+                <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                  <span>⭐⭐⭐ (60-74)</span>
+                  <span>287 clients</span>
+                </div>
+                <div style="height: 12px; background: #e5e7eb; border-radius: 4px; overflow: hidden;">
+                  <div style="height: 100%; width: 34%; background: #2563eb;"></div>
+                </div>
+              </div>
+              <div>
+                <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                  <span>⭐⭐ (40-59)</span>
+                  <span>112 clients</span>
+                </div>
+                <div style="height: 12px; background: #e5e7eb; border-radius: 4px; overflow: hidden;">
+                  <div style="height: 100%; width: 13%; background: #f59e0b;"></div>
+                </div>
+              </div>
+              <div>
+                <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                  <span>⭐ (0-39)</span>
+                  <span>58 clients</span>
+                </div>
+                <div style="height: 12px; background: #e5e7eb; border-radius: 4px; overflow: hidden;">
+                  <div style="height: 100%; width: 7%; background: #ef4444;"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h4>Engagement Drivers</h4>
+            <ul style="margin: 0; padding-left: 1.5rem;">
+              <li><strong>Coaching Attendance:</strong> +25 pts per call attended</li>
+              <li><strong>Deal Submission:</strong> +15 pts per monthly submission</li>
+              <li><strong>Community Participation:</strong> +10 pts per Skool post</li>
+              <li><strong>Event Attendance:</strong> +35 pts per mastermind</li>
+              <li><strong>Referral Generation:</strong> +20 pts per referred client</li>
+              <li><strong>Tenure:</strong> +1 pt per month in program</li>
+              <li><strong>Inactivity:</strong> -5 pts per week without activity</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3 style="margin-top: 2rem;">At-Risk Clients (60+ Days Inactive)</h3>
+        <div class="table-container">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Client</th>
+                <th>Days Inactive</th>
+                <th>Program</th>
+                <th>Enrollment Date</th>
+                <th>Last Activity</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Michael Foster</strong></td>
+                <td>87 days</td>
+                <td>Program A</td>
+                <td>6 months ago</td>
+                <td>No deal analysis submitted</td>
+              </tr>
+              <tr>
+                <td><strong>Jennifer Gray</strong></td>
+                <td>73 days</td>
+                <td>Program B</td>
+                <td>9 months ago</td>
+                <td>No call attendance</td>
+              </tr>
+              <tr>
+                <td><strong>Tom Sullivan</strong></td>
+                <td>62 days</td>
+                <td>Program A</td>
+                <td>8 months ago</td>
+                <td>No Skool engagement</td>
+              </tr>
+              <tr>
+                <td><strong>Rachel Kim</strong></td>
+                <td>91 days</td>
+                <td>Program B</td>
+                <td>12 months ago</td>
+                <td>No recent contact</td>
+              </tr>
+              <tr>
+                <td><strong>David Torres</strong></td>
+                <td>68 days</td>
+                <td>Program A</td>
+                <td>5 months ago</td>
+                <td>Cancelled last month</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card" style="margin-top: 2rem;">
+          <h3 style="margin-top: 0;">Recommended Re-engagement Actions</h3>
+          <ul style="margin: 0; padding-left: 1.5rem;">
+            <li><strong>Rachel Kim (91 days):</strong> High churn risk. Recommend personal CEO call + 1-month free extension.</li>
+            <li><strong>Michael Foster (87 days):</strong> Deal analysis overdue. Send personalized feedback on last submission + group call invite.</li>
+            <li><strong>Jennifer Gray (73 days):</strong> Missing group calls. Recommend 1:1 coaching session to identify blockers.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- PAGE 12: CONTENT ENGINE -->
+      <div class="page" id="page-engine">
+        <div class="page-header">
+          <h2>🎬 Content Engine</h2>
+          <p>Production pipeline and asset management</p>
+        </div>
+
+        <h3>Content Pipeline</h3>
+        <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; margin: 2rem 0;">
+          <!-- STAGE: RAW -->
+          <div class="pipeline-stage">
+            <h4>📹 Raw Content</h4>
+            <div style="display: grid; gap: 1rem;">
+              <div class="pipeline-item">
+                <div class="item-date">Mar 10</div>
+                <div class="item-title">Podcast Ep 219 Interview (Raw Audio)</div>
+                <div class="item-duration">1h 22m</div>
+              </div>
+              <div class="pipeline-item">
+                <div class="item-date">Mar 11</div>
+                <div class="item-title">YouTube Filming Session #2</div>
+                <div class="item-duration">2h 15m footage</div>
+              </div>
+              <div class="pipeline-item">
+                <div class="item-date">Mar 12</div>
+                <div class="item-title">Client Interview Recording</div>
+                <div class="item-duration">45m</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- STAGE: EDITED -->
+          <div class="pipeline-stage">
+            <h4>✂️ Edited</h4>
+            <div style="display: grid; gap: 1rem;">
+              <div class="pipeline-item">
+                <div class="item-date">Mar 5</div>
+                <div class="item-title">Ep 218 Full Edit</div>
+                <div class="item-duration">Ready to publish</div>
+              </div>
+              <div class="pipeline-item">
+                <div class="item-date">Mar 7</div>
+                <div class="item-title">YouTube Ep 217 Shorts (3 clips)</div>
+                <div class="item-duration">15s each</div>
+              </div>
+              <div class="pipeline-item">
+                <div class="item-date">Mar 9</div>
+                <div class="item-title">Instagram Reels (5 pieces)</div>
+                <div class="item-duration">30-60s each</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- STAGE: SCHEDULED -->
+          <div class="pipeline-stage">
+            <h4>📅 Scheduled</h4>
+            <div style="display: grid; gap: 1rem;">
+              <div class="pipeline-item">
+                <div class="item-date">Mar 14</div>
+                <div class="item-title">Ep 218 YouTube Upload</div>
+              </div>
+              <div class="pipeline-item">
+                <div class="item-date">Mar 15</div>
+                <div class="item-title">Instagram Post Series</div>
+              </div>
+              <div class="pipeline-item">
+                <div class="item-date">Mar 17</div>
+                <div class="item-title">Ep 219 Podcast Release</div>
+              </div>
+              <div class="pipeline-item">
+                <div class="item-date">Mar 20</div>
+                <div class="item-title">YouTube Shorts Drop</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- STAGE: PUBLISHED -->
+          <div class="pipeline-stage">
+            <h4>✅ Published</h4>
+            <div style="display: grid; gap: 1rem;">
+              <div class="pipeline-item">
+                <div class="item-date">Mar 5</div>
+                <div class="item-title">Ep 217 All Platforms</div>
+                <div class="item-duration">9.2K downloads</div>
+              </div>
+              <div class="pipeline-item">
+                <div class="item-date">Mar 2</div>
+                <div class="item-title">YouTube Shorts Series</div>
+                <div class="item-duration">847 total views</div>
+              </div>
+              <div class="pipeline-item">
+                <div class="item-date">Feb 28</div>
+                <div class="item-title">Ep 216 - Best Performer</div>
+                <div class="item-duration">11.4K downloads</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <h3 style="margin-top: 2rem;">Monthly Content Targets</h3>
+        <div class="stats-grid" style="grid-template-columns: repeat(4, 1fr); gap: 1rem;">
+          <div class="stat-card">
+            <div class="stat-label">Podcast Episodes</div>
+            <div class="stat-value">4/4</div>
+            <div class="stat-change">On track for April</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">YouTube Videos</div>
+            <div class="stat-value">3/4</div>
+            <div class="stat-change">1 in editing</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Social Media Posts</div>
+            <div class="stat-value">18/22</div>
+            <div class="stat-change">4 scheduled</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Skool Engagement</div>
+            <div class="stat-value">47</div>
+            <div class="stat-change">Posts this month</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PAGE 13: EVENTS & PROMOS -->
+      <div class="page" id="page-promos">
+        <div class="page-header">
+          <h2>📅 Events & Promos</h2>
+          <p>Promotional calendar and campaign management</p>
+        </div>
+
+        <h3>Active Promotions</h3>
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin: 2rem 0;">
+          <div class="card">
+            <div class="promo-tag">🎯 Active</div>
+            <h4>Q1 Early-Bird Deadline</h4>
+            <p><strong>Offer:</strong> $500 off April mastermind</p>
+            <p><strong>Ends:</strong> March 20</p>
+            <p><strong>Impact:</strong> 8 signups / $4,000 revenue</p>
+          </div>
+          <div class="card">
+            <div class="promo-tag">🎯 Active</div>
+            <h4>Referral Bonus Campaign</h4>
+            <p><strong>Offer:</strong> 10% commission + $200 bonus</p>
+            <p><strong>Period:</strong> Mar-May</p>
+            <p><strong>Goal:</strong> 15 referrals = $63K new revenue</p>
+          </div>
+          <div class="card">
+            <div class="promo-tag">📅 Upcoming</div>
+            <h4>Elite Tier Launch</h4>
+            <p><strong>Offer:</strong> Premium 1:1 coaching</p>
+            <p><strong>Launch:</strong> April 1</p>
+            <p><strong>Goal:</strong> 12 clients @ $3K/mo = $36K/mo</p>
+          </div>
+        </div>
+
+        <h3 style="margin-top: 2rem;">Promo Calendar</h3>
+        <div class="table-container">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Promo</th>
+                <th>Channel</th>
+                <th>Offer</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Mar 14-20</strong></td>
+                <td>Final Mastermind Push</td>
+                <td>Email + YouTube</td>
+                <td>$500 off + free 1:1 call</td>
+                <td><span class="tag" style="background: #16a34a; color: white;">Active</span></td>
+              </tr>
+              <tr>
+                <td><strong>Mar 25-31</strong></td>
+                <td>Post-Event Upsell</td>
+                <td>Skool + Email</td>
+                <td>Elite tier discounted rate</td>
+                <td><span class="tag" style="background: #16a34a; color: white;">Active</span></td>
+              </tr>
+              <tr>
+                <td><strong>Apr 1-15</strong></td>
+                <td>Elite Program Launch</td>
+                <td>All Channels</td>
+                <td>Founding member pricing</td>
+                <td><span class="tag" style="background: #2563eb; color: white;">Upcoming</span></td>
+              </tr>
+              <tr>
+                <td><strong>May 1-14</strong></td>
+                <td>Summer Event Early-Bird</td>
+                <td>Email + YouTube</td>
+                <td>$1,000 off + bonus content</td>
+                <td><span class="tag" style="background: #2563eb; color: white;">Planned</span></td>
+              </tr>
+              <tr>
+                <td><strong>Jun 1-30</strong></td>
+                <td>Fall Cohort Launch</td>
+                <td>All Channels</td>
+                <td>Group discount + bonuses</td>
+                <td><span class="tag" style="background: #2563eb; color: white;">Planned</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 style="margin-top: 2rem;">Cannibalization Guard</h3>
+        <div style="display: grid; gap: 1rem;">
+          <div class="card" style="border-left: 4px solid #10b981;">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <strong>✓ Clear</strong>
+              <span>No overlapping promos detected</span>
+            </div>
+          </div>
+          <div class="card" style="border-left: 4px solid #f59e0b;">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <strong>⚠ Monitor</strong>
+              <span>April Elite launch may cannibalize standard program (2-3 projected)</span>
+            </div>
+          </div>
+          <div class="card" style="border-left: 4px solid #2563eb;">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <strong>ℹ️ Note</strong>
+              <span>Revenue impact estimated: +$28K despite 2-3 program cannibalization</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PAGE 14: SALES -->
+      <div class="page" id="page-sales">
+        <div class="page-header">
+          <h2>📞 Sales</h2>
+          <p>Enrollment pipeline and sales operations</p>
+        </div>
+
+        <h3>Sales Metrics</h3>
+        <div class="stats-grid" style="grid-template-columns: repeat(5, 1fr); gap: 1rem;">
+          <div class="stat-card">
+            <div class="stat-label">Leads</div>
+            <div class="stat-value" data-count-to="342" data-format="comma">0</div>
+            <div class="stat-change">This month</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Applications</div>
+            <div class="stat-value" data-count-to="89" data-format="comma">0</div>
+            <div class="stat-change">26% conversion</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Showed Up</div>
+            <div class="stat-value" data-count-to="67" data-format="comma">0</div>
+            <div class="stat-change">75% show rate</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Closed</div>
+            <div class="stat-value" data-count-to="23" data-format="comma">0</div>
+            <div class="stat-change">34% close rate</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Cash Collected</div>
+            <div class="stat-value" data-prefix="$" data-count-to="287000" data-format="comma">0</div>
+            <div class="stat-change">This month</div>
+          </div>
+        </div>
+
+        <h3 style="margin-top: 2rem;">AI Setter Inbox (Pending Review)</h3>
+        <div style="display: grid; gap: 1rem;">
+          <div class="lead-card">
+            <div style="display: flex; justify-content: space-between; align-items: start;">
+              <div>
+                <h4 style="margin: 0 0 0.5rem 0;">Sarah Martinez</h4>
+                <p style="margin: 0 0 0.5rem 0; color: #666; font-size: 0.9rem;">
+                  <strong>Source:</strong> <span class="tag">YouTube Organic</span> | <strong>Score:</strong> <span class="tag" style="background: #16a34a; color: white;">9.2/10</span>
+                </p>
+                <p style="margin: 0; font-size: 0.9rem;">Looking to start first real estate investment. Watched 8+ videos. Attended webinar.</p>
+              </div>
+              <button class="btn-small">Review Application</button>
+            </div>
+          </div>
+          <div class="lead-card">
+            <div style="display: flex; justify-content: space-between; align-items: start;">
+              <div>
+                <h4 style="margin: 0 0 0.5rem 0;">James Wilson</h4>
+                <p style="margin: 0 0 0.5rem 0; color: #666; font-size: 0.9rem;">
+                  <strong>Source:</strong> <span class="tag">Podcast Referral</span> | <strong>Score:</strong> <span class="tag" style="background: #16a34a; color: white;">8.7/10</span>
+                </p>
+                <p style="margin: 0; font-size: 0.9rem;">Referred by current client. Experienced investor looking to scale. Initial 1:1 scheduled.</p>
+              </div>
+              <button class="btn-small">Schedule Call</button>
+            </div>
+          </div>
+          <div class="lead-card">
+            <div style="display: flex; justify-content: space-between; align-items: start;">
+              <div>
+                <h4 style="margin: 0 0 0.5rem 0;">Lisa Chen</h4>
+                <p style="margin: 0 0 0.5rem 0; color: #666; font-size: 0.9rem;">
+                  <strong>Source:</strong> <span class="tag">Email List</span> | <strong>Score:</strong> <span class="tag" style="background: #10b981; color: white;">7.8/10</span>
+                </p>
+                <p style="margin: 0; font-size: 0.9rem;">Long-time list subscriber. Downloaded deal analysis guide. First inquiry.</p>
+              </div>
+              <button class="btn-small">Send Intro</button>
+            </div>
+          </div>
+          <div class="lead-card">
+            <div style="display: flex; justify-content: space-between; align-items: start;">
+              <div>
+                <h4 style="margin: 0 0 0.5rem 0;">Michael Johnson</h4>
+                <p style="margin: 0 0 0.5rem 0; color: #666; font-size: 0.9rem;">
+                  <strong>Source:</strong> <span class="tag">Paid Ads</span> | <strong>Score:</strong> <span class="tag" style="background: #f97316; color: white;">6.2/10</span>
+                </p>
+                <p style="margin: 0; font-size: 0.9rem;">Cold lead from ad campaign. Clicked through to landing page. Low engagement signals.</p>
+              </div>
+              <button class="btn-small">Follow Up</button>
+            </div>
+          </div>
+          <div class="lead-card">
+            <div style="display: flex; justify-content: space-between; align-items: start;">
+              <div>
+                <h4 style="margin: 0 0 0.5rem 0;">Amanda Rodriguez</h4>
+                <p style="margin: 0 0 0.5rem 0; color: #666; font-size: 0.9rem;">
+                  <strong>Source:</strong> <span class="tag">Direct Referral</span> | <strong>Score:</strong> <span class="tag" style="background: #16a34a; color: white;">9.6/10</span>
+                </p>
+                <p style="margin: 0; font-size: 0.9rem;">Hot referral from top client. Busy executive. Ready to invest. Schedule ASAP.</p>
+              </div>
+              <button class="btn-small">Priority Call</button>
+            </div>
+          </div>
+        </div>
+
+        <h3 style="margin-top: 2rem;">Next Scheduled Call</h3>
+        <div class="card" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
+          <div style="display: grid; grid-template-columns: auto 1fr; gap: 1.5rem; align-items: center;">
+            <div style="font-size: 3rem;">🎯</div>
+            <div>
+              <h4 style="margin: 0 0 0.5rem 0;">Strategy Call - Sarah Martinez</h4>
+              <p style="margin: 0 0 0.25rem 0;"><strong>Time:</strong> Today at 3:00 PM PT (45 min)</p>
+              <p style="margin: 0 0 0.25rem 0;"><strong>Notes:</strong> First investment, strong YouTube engagement, ready to commit</p>
+              <p style="margin: 0;"><strong>Coach:</strong> Mike Sjogren</p>
+              <button class="btn-small" style="background: white; color: #667eea; margin-top: 1rem;">View Call Prep →</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top: 2rem; border-left: 4px solid #dc2626;">
+          <h3 style="margin-top: 0;">Pipeline's Sales Optimization</h3>
+          <ul style="margin: 0; padding-left: 1.5rem;">
+            <li><strong>Lead Quality:</strong> YouTube organic leads (score avg 8.9) significantly outperform paid ads (score avg 6.2). Reallocate ad budget.</li>
+            <li><strong>Bottleneck:</strong> 18 pending applications need coach review. Auto-assign to lightest-load coaches to clear backlog within 48 hours.</li>
+            <li><strong>Conversion Lift:</strong> Add "Bring a Friend" incentive for top clients. Referral leads convert at 42% vs 26% average.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- PAGE 15: GUARDRAILS -->
+      <div class="page" id="page-guardrails">
+        <div class="page-header">
+          <h2>🛡️ Guardrails</h2>
+          <p>Business rules and compliance monitoring</p>
+        </div>
+
+        <h3>Active Guardrails</h3>
+        <div style="display: grid; gap: 1rem;">
+          <div class="guardrail-item">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <div>
+                <h4 style="margin: 0 0 0.5rem 0;">💰 Daily Spending Limit</h4>
+                <p style="margin: 0; color: #666; font-size: 0.9rem;">Block transactions over $25,000 without CEO approval</p>
+              </div>
+              <div style="text-align: right;">
+                <span class="tag" style="background: #16a34a; color: white;">Active</span>
+                <p style="margin: 0.5rem 0 0 0; font-size: 0.85rem;">Last check: 2m ago</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="guardrail-item">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <div>
+                <h4 style="margin: 0 0 0.5rem 0;">📊 Revenue Floor Monitor</h4>
+                <p style="margin: 0; color: #666; font-size: 0.9rem;">Alert if daily revenue drops below $12,000 (30-day moving avg)</p>
+              </div>
+              <div style="text-align: right;">
+                <span class="tag" style="background: #16a34a; color: white;">Active</span>
+                <p style="margin: 0.5rem 0 0 0; font-size: 0.85rem;">Status: Normal</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="guardrail-item">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <div>
+                <h4 style="margin: 0 0 0.5rem 0;">⚠️ Churn Rate Alert</h4>
+                <p style="margin: 0; color: #666; font-size: 0.9rem;">Trigger re-engagement campaign if monthly churn exceeds 5%</p>
+              </div>
+              <div style="text-align: right;">
+                <span class="tag" style="background: #16a34a; color: white;">Active</span>
+                <p style="margin: 0.5rem 0 0 0; font-size: 0.85rem;">Current: 3.2%</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="guardrail-item">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <div>
+                <h4 style="margin: 0 0 0.5rem 0;">📋 Application SLA</h4>
+                <p style="margin: 0; color: #666; font-size: 0.9rem;">Applications must be reviewed within 48 hours</p>
+              </div>
+              <div style="text-align: right;">
+                <span class="tag" style="background: #f97316; color: white;">⚠️ Triggered</span>
+                <p style="margin: 0.5rem 0 0 0; font-size: 0.85rem;">18 pending (avg 3.2 days)</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="guardrail-item">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <div>
+                <h4 style="margin: 0 0 0.5rem 0;">🏦 Cash Flow Projection</h4>
+                <p style="margin: 0; color: #666; font-size: 0.9rem;">Maintain 3-month operating reserve minimum</p>
+              </div>
+              <div style="text-align: right;">
+                <span class="tag" style="background: #16a34a; color: white;">Active</span>
+                <p style="margin: 0.5rem 0 0 0; font-size: 0.85rem;">Reserve: 6 months</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="guardrail-item">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <div>
+                <h4 style="margin: 0 0 0.5rem 0;">👥 Client Capacity</h4>
+                <p style="margin: 0; color: #666; font-size: 0.9rem;">Pause enrollment if active client count exceeds 900</p>
+              </div>
+              <div style="text-align: right;">
+                <span class="tag" style="background: #16a34a; color: white;">Active</span>
+                <p style="margin: 0.5rem 0 0 0; font-size: 0.85rem;">Current: 847</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="guardrail-item">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <div>
+                <h4 style="margin: 0 0 0.5rem 0;">🎙️ Content Frequency</h4>
+                <p style="margin: 0; color: #666; font-size: 0.9rem;">Minimum 4 podcast episodes per month</p>
+              </div>
+              <div style="text-align: right;">
+                <span class="tag" style="background: #16a34a; color: white;">Active</span>
+                <p style="margin: 0.5rem 0 0 0; font-size: 0.85rem;">On track: 4/4 Apr</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="guardrail-item">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <div>
+                <h4 style="margin: 0 0 0.5rem 0;">📊 Data Integrity</h4>
+                <p style="margin: 0; color: #666; font-size: 0.9rem;">Reconcile HighLevel, QuickBooks, Stripe daily</p>
+              </div>
+              <div style="text-align: right;">
+                <span class="tag" style="background: #f97316; color: white;">⚠️ 2 Mismatches</span>
+                <p style="margin: 0.5rem 0 0 0; font-size: 0.85rem;">Investigating refund delta</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="guardrail-item">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <div>
+                <h4 style="margin: 0 0 0.5rem 0;">🔄 System Uptime</h4>
+                <p style="margin: 0; color: #666; font-size: 0.9rem;">All critical systems must maintain 99.5% availability</p>
+              </div>
+              <div style="text-align: right;">
+                <span class="tag" style="background: #16a34a; color: white;">Active</span>
+                <p style="margin: 0.5rem 0 0 0; font-size: 0.85rem;">Current: 99.87%</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <h3 style="margin-top: 2rem;">Recent Guardrail Events</h3>
+        <div class="table-container">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Date/Time</th>
+                <th>Guardrail</th>
+                <th>Event</th>
+                <th>Action Taken</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Mar 12, 2:45 PM</td>
+                <td>Application SLA</td>
+                <td>18 apps pending >48 hours</td>
+                <td>Alert sent to coaches</td>
+              </tr>
+              <tr>
+                <td>Mar 11, 8:30 AM</td>
+                <td>Data Integrity</td>
+                <td>Refund mismatch detected</td>
+                <td>Investigation initiated</td>
+              </tr>
+              <tr>
+                <td>Mar 10, 3:15 PM</td>
+                <td>Revenue Floor Monitor</td>
+                <td>Daily revenue: $14,287</td>
+                <td>Within normal range</td>
+              </tr>
+              <tr>
+                <td>Mar 8, 11:02 AM</td>
+                <td>Churn Rate Alert</td>
+                <td>Monthly churn calculated: 3.2%</td>
+                <td>No action (below 5% threshold)</td>
+              </tr>
+              <tr>
+                <td>Mar 5, 6:00 AM</td>
+                <td>System Uptime</td>
+                <td>Daily monitoring complete</td>
+                <td>99.87% uptime confirmed</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
